@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Students List</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { width: 90%; margin: auto; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+        th { background: #355574; color: white; }
+
+        .top-bar {
+            width: 90%;
+            margin: 20px auto;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .add-btn {
+            background: #355574;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .edit-btn {
+            color: blue;
+            font-weight: bold;
+            margin-right: 10px;
+            text-decoration: none;
+        }
+
+        .delete-btn {
+            color: red;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <!-- ADD BUTTON -->
+    <a th:href="@{/register}" class="add-btn">+ Add Student</a>
+</div>
+
+<h2 style="text-align:center;">Registered Students</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Phone</th>
+        <th>Gender</th>
+        <th>Course</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="s : ${students}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.email}"></td>
+        <td th:text="${s.age}"></td>
+        <td th:text="${s.phoneno}"></td>
+        <td th:text="${s.gender}"></td>
+        <td th:text="${s.course}"></td>
+        <td>
+            <!-- EDIT BUTTON -->
+            <a th:href="@{/edit/{id}(id=${s.id})}" class="edit-btn">Edit</a>
+
+            <!-- DELETE BUTTON -->
+            <a th:href="@{/delete/{id}(id=${s.id})}"
+               class="delete-btn"
+               onclick="return confirm('Are you sure to delete?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
